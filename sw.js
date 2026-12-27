@@ -1,4 +1,4 @@
-const V='sp-75ec47397d',F=["./", "cloud.js", "config.js", "exceljs.min.js", "font.css", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest", "plex-arabic-400.woff2", "plex-arabic-500.woff2", "plex-arabic-600.woff2", "plex-arabic-700.woff2", "plex-latin-400.woff2", "plex-latin-500.woff2", "plex-latin-600.woff2", "plex-latin-700.woff2", "three.min.js"];
+const V='sp-45a2c589f3',F=["./", "cloud.js", "config.js", "exceljs.min.js", "font.css", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest", "plex-arabic-400.woff2", "plex-arabic-500.woff2", "plex-arabic-600.woff2", "plex-arabic-700.woff2", "plex-latin-400.woff2", "plex-latin-500.woff2", "plex-latin-600.woff2", "plex-latin-700.woff2", "three.min.js"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('sp-')&&x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // the newest version when there is a connection, the saved one when there is not
