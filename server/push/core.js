@@ -33,6 +33,7 @@ export function words(l, k, d) {
   if (k == "req") return { t: ar ? `${d.n} عايز ينضم` : `${d.n} asks to join`, b: j(d.j, ar ? "افتح عشان توافق" : "Open to approve"), tag: "req", go: "people", n: d.c };
   if (k == "ok") return { t: ar ? "تمت الموافقة عليك" : "You are approved", b: ar ? `تقدر تبدأ في ${d.pr}` : `You can start on ${d.pr}`, tag: "ok", go: "", st: d.st };
   if (k == "note") return { t: ar ? `كومنت من الكلاينت: ${j(d.t, ST.ar[d.s])}` : `Client comment: ${j(d.t, ST.en[d.s])}`, b: [d.x || (ar ? "صورة" : "Photo"), j(d.pr, d.by)].join("\n"), tag: "n" + Math.random(), go: "comments", st: d.st };
+  if (k == "msg") return { t: ar ? `رسالة من ${d.by}` : `Message from ${d.by}`, b: [d.f ? (ar ? "من فضلك ادخل اعمل أبديت للبروجرس." : "Please open the app and update the progress.") : d.x, d.pr].join("\n"), tag: "m" + Math.random(), go: "msgs", st: d.st };
   return { t: ar ? "الإشعارات شغالة" : "Notifications are on", b: ar ? "هتوصلك هنا." : "They will arrive here.", tag: "test", go: "" };
 }
 export async function send(m, keys, sub, post = fetch) {
